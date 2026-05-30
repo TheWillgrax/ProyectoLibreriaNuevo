@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtros de Reporte de Ventas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f9;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #34495e;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #2ecc71;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Generar Reporte de Ventas</h2>
+
+    <!-- Por Fecha -->
+    <div class="form-section">
+        <form th:action="@{/ventas/reporte/fecha}" method="get">
+            <label for="inicio">Desde:</label>
+            <input type="date" id="inicio" name="inicio" required>
+
+            <label for="fin">Hasta:</label>
+            <input type="date" id="fin" name="fin" required>
+
+            <button type="submit">Buscar por Fecha</button>
+        </form>
+    </div>
+
+    <!-- Por Cliente -->
+    <div class="form-section">
+        <form th:action="@{/ventas/reporte/cliente}" method="get">
+            <label for="idCliente">Cliente:</label>
+            <select name="idCliente" id="idCliente" required>
+                <option th:each="cliente : ${clientes}" th:value="${cliente.id}" th:text="${cliente.nombre}"></option>
+            </select>
+            <button type="submit">Buscar por Cliente</button>
+        </form>
+    </div>
+
+    <!-- Por Producto -->
+    <div class="form-section">
+        <form th:action="@{/ventas/reporte/producto}" method="get">
+            <label for="idProducto">Producto:</label>
+            <select name="idProducto" id="idProducto" required>
+                <option th:each="producto : ${productos}" th:value="${producto.id}" th:text="${producto.nombre}"></option>
+            </select>
+            <button type="submit">Buscar por Producto</button>
+        </form>
+    </div>
+
+    <a href="/ventas" style="text-align:center; display:block; margin-top:2rem; text-decoration:none; color:#2980b9;">
+        ← Volver al módulo de ventas
+    </a>
+</div>
+</body>
+</html>

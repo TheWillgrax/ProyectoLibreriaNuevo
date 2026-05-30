@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <title th:replace="layout :: title">Panel de Gestiones</title>
+</head>
+<body>
+
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-cogs me-2"></i>Panel de Gestiones</h2>
+    </div>
+
+    <div class="row g-4">
+        <!-- Gestión de Inventarios -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/inventarios}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-boxes management-icon text-primary"></i>
+                        <h5 class="card-title">Inventarios</h5>
+                        <p class="card-text">Gestión de existencias y stock</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Productos -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/productos}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-ice-cream management-icon text-success"></i>
+                        <h5 class="card-title">Productos</h5>
+                        <p class="card-text">Administración de productos</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <!-- Gestión de Ventas -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/ventas/lista}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-shopping-cart management-icon text-danger"></i>
+                        <h5 class="card-title">Ventas</h5>
+                        <p class="card-text">Registro y seguimiento de ventas</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Compras -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/compras/lista}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-cash-register management-icon text-purple"></i>
+                        <h5 class="card-title">Compras</h5>
+                        <p class="card-text">Gestión de compras a proveedores</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Clientes -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/clientes}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-user-friends management-icon text-info"></i>
+                        <h5 class="card-title">Clientes</h5>
+                        <p class="card-text">Administración de clientes</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Proveedores -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/proveedores}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-truck management-icon text-warning"></i>
+                        <h5 class="card-title">Proveedores</h5>
+                        <p class="card-text">Administración de proveedores</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Categorías -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/categorias}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-tags management-icon text-info"></i>
+                        <h5 class="card-title">Categorías</h5>
+                        <p class="card-text">Administración de categorías</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Usuarios -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/usuarios}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-users management-icon text-secondary"></i>
+                        <h5 class="card-title">Usuarios</h5>
+                        <p class="card-text">Administración de usuarios</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Gestión de Dashboard -->
+        <div class="col-md-6 col-lg-3">
+            <a th:href="@{/dashboard}" class="text-decoration-none">
+                <div class="card management-card text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line management-icon text-secondary"></i>
+                        <h5 class="card-title">Dashboard</h5>
+                        <p class="card-text">Administración de Dashboard</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

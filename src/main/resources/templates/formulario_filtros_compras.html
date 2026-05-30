@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtros de Reportes de Compras</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f9;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #34495e;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Generar Reporte de Compras</h2>
+
+    <!-- Filtro por Fecha -->
+    <div class="form-section">
+        <form th:action="@{/compras/reporte/fecha}" method="get">
+            <label for="inicio">Desde:</label>
+            <input type="date" id="inicio" name="inicio" required>
+
+            <label for="fin">Hasta:</label>
+            <input type="date" id="fin" name="fin" required>
+
+            <button type="submit">Buscar por Fecha</button>
+        </form>
+    </div>
+
+    <!-- Filtro por Proveedor -->
+    <div class="form-section">
+        <form th:action="@{/compras/reporte/proveedor}" method="get">
+            <label for="idProveedor">Proveedor:</label>
+            <select name="idProveedor" id="idProveedor" required>
+                <option th:each="proveedor : ${proveedores}"
+                        th:value="${proveedor.id}"
+                        th:text="${proveedor.nombre}">Proveedor</option>
+            </select>
+            <button type="submit">Buscar por Proveedor</button>
+        </form>
+    </div>
+
+    <!-- Filtro por Producto -->
+    <div class="form-section">
+        <form th:action="@{/compras/reporte/producto}" method="get">
+            <label for="idProducto">Producto:</label>
+            <select name="idProducto" id="idProducto" required>
+                <option th:each="producto : ${productos}"
+                        th:value="${producto.id}"
+                        th:text="${producto.nombre}">Producto</option>
+            </select>
+            <button type="submit">Buscar por Producto</button>
+        </form>
+    </div>
+
+    <a href="/compras" style="display:block; text-align:center; margin-top:2rem; text-decoration:none; color:#2980b9;">← Volver al módulo de compras</a>
+</div>
+</body>
+</html>
